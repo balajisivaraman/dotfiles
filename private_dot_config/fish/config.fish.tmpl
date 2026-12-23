@@ -18,12 +18,12 @@ set -gx HOMEBREW_NO_AUTO_UPDATE 1
 {{ else if eq .chezmoi.os "linux" -}}
 /home/linuxbrew/.linuxbrew/bin/brew shellenv | source
 {{ end -}}
-if test -d (brew --prefix)"/share/fish/completions"
-    set -p fish_complete_path (brew --prefix)/share/fish/completions
+if test -d $HOMEBREW_PREFIX"/share/fish/completions"
+    set -p fish_complete_path $HOMEBREW_PREFIX/share/fish/completions
 end
 
-if test -d (brew --prefix)"/share/fish/vendor_completions.d"
-    set -p fish_complete_path (brew --prefix)/share/fish/vendor_completions.d
+if test -d $HOMEBREW_PREFIX"/share/fish/vendor_completions.d"
+    set -p fish_complete_path $HOMEBREW_PREFIX/share/fish/vendor_completions.d
 end
 
 # ----------------------------------------------------------------------------
@@ -42,7 +42,7 @@ mise activate fish | source
 starship init fish | source
 
 # ----------------------------------------------------------------------------
-# FZF (with Dracula theme)
+# FZF (Catppuccin Mocha colors)
 # ----------------------------------------------------------------------------
 fzf --fish | source
 
@@ -63,5 +63,4 @@ zoxide init fish | source
 # ----------------------------------------------------------------------------
 alias l="eza -la --sort=modified --reverse --git-ignore"
 alias v="vim"
-alias vim="vim"
 alias tmux="tmux -u"

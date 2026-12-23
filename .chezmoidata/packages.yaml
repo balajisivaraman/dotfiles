@@ -23,6 +23,10 @@ packages:
       # Utilities
       - jq          # JSON processor
       - typst       # document typesetting
+      - enchant     # spell checking
+      # Build dependencies (Emacs)
+      - libtool     # needed by Emacs Vterm module (with cmake)
+      - pkgconf     # needed by Jinx in Emacs
       # Shell & prompt
       - fish
       - starship
@@ -41,12 +45,9 @@ packages:
       # Build tools & dependencies
       - libfido2
       - openssh
-      - libtool     # needed by Emacs Vterm module (with cmake)
-      - pkgconf     # needed by Jinx in Emacs
       # Utilities
       - ffmpeg      # media processing
       - yt-dlp      # video downloader
-      - enchant     # spell checking
       - hugo        # static blog generator
       # Yubikey
       - ykman

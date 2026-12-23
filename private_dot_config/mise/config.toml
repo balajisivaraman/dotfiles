@@ -14,6 +14,7 @@ java = "21"
 go = "latest"
 
 [settings]
-# Use system node if no version specified in project
-legacy_version_file = true
+# Read per-project version files such as .nvmrc, .node-version, .python-version,
+# .java-version and .go-version (mise calls these "idiomatic version files")
+idiomatic_version_file_enable_tools = ["node", "python", "java", "go"]
 

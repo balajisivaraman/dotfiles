@@ -16,7 +16,8 @@
     pullr = pull --rebase
     noff = merge --no-ff
     fa = fetch --all
-    pom = push origin master
+    # push to the remote's default branch (main or master)
+    pom = "!git push origin \"$(git rev-parse --abbrev-ref origin/HEAD | cut -d/ -f2-)\""
     b = branch
     ds = diff --stat=160,120
     dh1 = diff HEAD~1
@@ -65,10 +66,7 @@
 [interactive]
     diffFilter = delta --color-only
 
-[remote "origin"]
-    prune = true
-
-[remote "upstream"]
+[fetch]
     prune = true
 
 [pull]

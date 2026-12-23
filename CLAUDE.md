@@ -18,7 +18,8 @@ chezmoi diff                 # preview what apply would change
 chezmoi apply                # write managed files into $HOME
 chezmoi managed              # list target paths chezmoi manages
 chezmoi execute-template < file.tmpl   # render a template to check its output
-brew bundle install --global # install packages from ~/.Brewfile
+brew bundle install          # install packages from ~/.Brewfile
+brew bundle cleanup          # list installed packages not in ~/.Brewfile; add --force to remove them
 ```
 
 Edits to source files take effect only after `chezmoi apply`.
@@ -33,7 +34,9 @@ Edits to source files take effect only after `chezmoi apply`.
 
 ## Homebrew Packages
 
-Packages are listed in `.chezmoidata/packages.yaml` under `packages.common`, `packages.darwin` and `packages.linux`; each may have `taps`, `brews` and `casks`. `dot_Brewfile.tmpl` merges `common` with the current OS's lists to produce `~/.Brewfile`, which `HOMEBREW_BUNDLE_FILE` in the fish config points at. To add a package, add it to the YAML (to `common` if both machines need it), then `chezmoi apply` and `brew bundle install --global`. Check the other OS's output with `chezmoi execute-template --override-data '{"chezmoi":{"os":"darwin"}}' < dot_Brewfile.tmpl`.
+Packages are listed in `.chezmoidata/packages.yaml` under `packages.common`, `packages.darwin` and `packages.linux`; each may have `taps`, `brews` and `casks`. `dot_Brewfile.tmpl` merges `common` with the current OS's lists to produce `~/.Brewfile`, which `HOMEBREW_BUNDLE_FILE` in the fish config points at. To add a package, add it to the YAML (to `common` if both machines need it), then `chezmoi apply` and `brew bundle install`. To remove a package, delete it from the YAML, then `chezmoi apply` and `brew bundle cleanup --force`. Check the other OS's output with `chezmoi execute-template --override-data '{"chezmoi":{"os":"darwin"}}' < dot_Brewfile.tmpl`.
+
+Don't pass `--global` to `brew bundle`: the fish config sets `HOMEBREW_BUNDLE_FILE`, and Homebrew refuses to combine the two. The variable already points every `brew bundle` command at `~/.Brewfile`.
 
 ## Theming
 

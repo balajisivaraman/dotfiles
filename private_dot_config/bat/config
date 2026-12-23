@@ -1,5 +1,5 @@
-# Set the theme to "Catppuccin Mocha"
---theme="Catppuccin Mocha"
+# Use the terminal's ANSI colors, so bat follows the terminal's or Emacs vterm's theme
+--theme="ansi"
 
 # Show line numbers, Git modifications and file header (but no grid)
 --style="numbers,changes,header"

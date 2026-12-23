@@ -40,12 +40,16 @@ Don't pass `--global` to `brew bundle`: the fish config sets `HOMEBREW_BUNDLE_FI
 
 ## Theming
 
-Everything uses **Catppuccin Mocha**, with colors set by hand in each tool:
+CLI tools use only the terminal's **16 ANSI colors**, never hex or 256-color palette values, so the terminal decides what they look like. The main workflow runs inside Emacs (vterm, agent-shell, magit with magit-delta) with the Modus themes, where the ANSI colors come from Emacs faces and follow Operandi/Vivendi switches. Outside Emacs, Alacritty supplies the palette (Catppuccin Mocha, `~/.config/alacritty/catppuccin-mocha.toml`).
 
-- Alacritty: imports `~/.config/alacritty/catppuccin-mocha.toml` (managed here)
-- bat: `--theme="Catppuccin Mocha"`; delta reuses it via `syntax-theme` in the `[delta "catppuccin-mocha"]` feature block of `dot_gitconfig`
-- fzf: `FZF_DEFAULT_OPTS` hex colors in the fish config
-- tmux: runs the catppuccin plugin from `~/.config/tmux/plugins/catppuccin/tmux/`, which this repo does not manage (it must be cloned separately). Other plugins come via TPM at `~/.tmux/plugins/tpm`.
+- fzf: `FZF_DEFAULT_OPTS="--color=base16"` in the fish config
+- bat: `--theme="ansi"`
+- delta: `syntax-theme = ansi`, plus diff and line-number styles set to ANSI color names in `[delta]` in `dot_gitconfig`. Its defaults are fixed dark-mode colors, so any new delta style needs an ANSI color too.
+- eza, starship, `dot_githelpers`: already ANSI by default
+
+When adding a tool, use its ANSI/base16 mode rather than a per-theme port. Check with `| grep -c $'\e\[[0-9;]*[34]8;2;'` that its output has no truecolor sequences.
+
+Exception: tmux runs the catppuccin plugin from `~/.config/tmux/plugins/catppuccin/tmux/`, which this repo does not manage (it must be cloned separately). Other plugins come via TPM at `~/.tmux/plugins/tpm`.
 
 A Tinty/Base16 theme-management setup was tried and reverted (commit `7a3b7fc`). Don't reintroduce it unless asked.
 

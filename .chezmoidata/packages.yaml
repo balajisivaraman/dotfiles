@@ -32,6 +32,9 @@ packages:
       - starship
     casks:
       - claude-code
+      # Fonts
+      - font-alegreya-sc
+      - font-literata
 
   darwin:
     taps:
@@ -55,9 +58,6 @@ packages:
       - yubico-authenticator
       - google-drive
       - emacs-plus-app
-      # Fonts
-      - font-alegreya-sc
-      - font-literata
 
   linux:
     brews:

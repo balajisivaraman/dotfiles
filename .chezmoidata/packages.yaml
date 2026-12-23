@@ -1,0 +1,66 @@
+# Homebrew packages, rendered into ~/.Brewfile by dot_Brewfile.tmpl.
+# `common` is installed everywhere; the per-OS keys (darwin = personal,
+# linux = work) are added on top. Each section may have taps/brews/casks.
+packages:
+  common:
+    brews:
+      # Core development tools
+      - vim
+      - tmux
+      - chezmoi
+      - cmake
+      # Version managers & language tools
+      - mise
+      - uv
+      # Modern CLI replacements
+      - bat         # better cat
+      - eza         # better ls
+      - fd          # better find
+      - ripgrep     # better grep
+      - fzf         # fuzzy finder
+      - zoxide      # smarter cd
+      - git-delta   # better git diff
+      # Utilities
+      - jq          # JSON processor
+      - typst       # document typesetting
+      # Shell & prompt
+      - fish
+      - starship
+    casks:
+      - claude-code
+
+  darwin:
+    taps:
+      - d12frosted/emacs-plus
+    brews:
+      - git
+      # Container tools
+      - colima
+      - docker
+      - docker-compose
+      # Build tools & dependencies
+      - libfido2
+      - openssh
+      - libtool     # needed by Emacs Vterm module (with cmake)
+      - pkgconf     # needed by Jinx in Emacs
+      # Utilities
+      - ffmpeg      # media processing
+      - yt-dlp      # video downloader
+      - enchant     # spell checking
+      - hugo        # static blog generator
+      # Yubikey
+      - ykman
+    casks:
+      - yubico-authenticator
+      - google-drive
+      - emacs-plus-app
+      # Fonts
+      - font-alegreya-sc
+      - font-literata
+
+  linux:
+    brews:
+      - gcc
+      - glab
+      - podman      # container tools
+      - awscli      # cloud & infrastructure

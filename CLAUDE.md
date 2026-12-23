@@ -26,9 +26,14 @@ Edits to source files take effect only after `chezmoi apply`.
 ## chezmoi Conventions That Matter Here
 
 - `dot_` → leading `.`; `private_dot_config/` → `~/.config/` (dirs 700, files 600); `.tmpl` → Go template.
-- **Source files starting with `.` are not deployed.** That is why `.Brewfile.personal` and `.Brewfile.work` exist only as inputs: `dot_Brewfile.tmpl` `include`s one of them based on OS to produce `~/.Brewfile` (which `HOMEBREW_BUNDLE_FILE` in the fish config points at).
+- **Source files starting with `.` are not deployed**, except chezmoi's own special files such as `.chezmoiignore` and `.chezmoidata/`, which chezmoi reads instead of copying.
 - **Any other non-dot file at the repo root gets deployed to `$HOME`** unless listed in `.chezmoiignore` (which is why `CLAUDE.md` is listed there). Add new repo-only files to `.chezmoiignore`.
-- Only `fish/config.fish.tmpl` and `dot_Brewfile.tmpl` are templates; everything else is copied verbatim. When adding a package, put it in the right per-machine Brewfile (or both).
+- Only `fish/config.fish.tmpl` and `dot_Brewfile.tmpl` are templates; everything else is copied verbatim.
+- chezmoi templates fail on missing map keys, so use `get $map "key"` (not `$map.key`) for optional keys.
+
+## Homebrew Packages
+
+Packages are listed in `.chezmoidata/packages.yaml` under `packages.common`, `packages.darwin` and `packages.linux`; each may have `taps`, `brews` and `casks`. `dot_Brewfile.tmpl` merges `common` with the current OS's lists to produce `~/.Brewfile`, which `HOMEBREW_BUNDLE_FILE` in the fish config points at. To add a package, add it to the YAML (to `common` if both machines need it), then `chezmoi apply` and `brew bundle install --global`. Check the other OS's output with `chezmoi execute-template --override-data '{"chezmoi":{"os":"darwin"}}' < dot_Brewfile.tmpl`.
 
 ## Theming
 
